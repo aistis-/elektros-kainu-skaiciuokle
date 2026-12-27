@@ -3,15 +3,15 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Elektros kainų skaičiuoklė 2025</title>
+  <title>Elektros kainų skaičiuoklė 2027</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     [v-cloak] {
       display: none;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-Fjn3Y_xd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DuU-hCKm.css">
+  <script type="module" crossorigin src="./assets/index-KC9Kb9Cm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-UQByHZAW.css">
 </head>
 
 <body class="bg-gradient-to-b from-indigo-50 via-purple-100 to-pink-100">
@@ -19,8 +19,8 @@
     <div id="app" v-cloak class="container mx-auto px-4">
       <header class="flex justify-between items-center gap-2 py-4">
         <h1 class="text-lg font-bold flex-1">
-          Elektros kainų skaičiuoklė 2025m
-          <span class="text-neutral-400">v4.1</span>
+          Elektros kainų skaičiuoklė 2027m
+          <span class="text-neutral-400">v4.2</span>
         </h1>
 
         <button @click="showSettings = !showSettings">
@@ -32,7 +32,7 @@
             </path>
           </svg>
         </button>
-        <a href="https://github.com/recallfx/elektros-kainu-skaiciuokle" target="_blank">
+        <a href="https://github.com/aistis-/elektros-kainu-skaiciuokle" target="_blank">
           <svg height="32" viewBox="0 0 16 16" version="1.1" width="32" aria-hidden="true">
             <path fill-rule="evenodd"
               d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
@@ -57,7 +57,7 @@
         <div class="flex gap-2 items-center">
           <input type="number" id="priceForCapacity" v-model.number="priceForCapacityInput" min="0"
             class="shadow border rounded p-1 w-20" />
-          <label for="priceForCapacity">Už elektrinės galią (€kW/mėn)</label>
+          <label for="priceForCapacity">Už elektrinės galią (€/kW/mėn)</label>
         </div>
 
         <div class="flex gap-2 items-center">
@@ -67,23 +67,33 @@
         </div>
 
         <div class="flex gap-2 items-center">
+          <input type="number" id="priceViap" v-model.number="priceViapInput" min="0"
+            class="shadow border rounded p-1 w-20" />
+          <label for="priceViap">VIAP nuo į tinklą atiduotos energijos (€/kWh)</label>
+        </div>
+
+        <div class="flex gap-2 items-center">
           <input type="number" id="priceSurplus" v-model.number="priceSurplusInput" min="0"
             class="shadow border rounded p-1 w-20" />
-          <label for="priceSurplus">Atpirkimo tarifas (€/kWh)</label>
+          <label for="priceSurplus">Kompensacija už neatgautą perteklių (€/kWh). 2024–2026 m. ESO mokėjo 0,0537</label>
         </div>
 
         <div class="flex gap-2 items-center">
           <input type="number" id="surplusMax" v-model.number="surplusMaxInput" min="0" step="1"
-            class="shadow border rounded p-1 w-20" />
-          <label for="surplusMax">Atpirkimo tarifo limitas (kWh). Galimai max 500kWh per du
-            metus</label>
+            class="shadow border rounded p-1 w-20" placeholder="be ribos" />
+          <label for="surplusMax">Kompensuojamo pertekliaus riba (kWh). Palikite tuščią, jei ribos nėra</label>
         </div>
       </div>
 
       <div class="text-neutral-500 pb-4">
         <p>
-          Čia galite apskaičiuoti <strong>metinę</strong> elektros sąskaitą pagal <strong>2025</strong> metų
+          Čia galite apskaičiuoti <strong>metinę</strong> elektros sąskaitą pagal <strong>2027</strong> metų
           gaminančių vartotojų atsiskaitymo būdus ir pasirinkti pigiausią variantą.
+        </p>
+        <p class="text-sm pt-2">
+          Kainos su PVM, buitiniams vartotojams, prijungtiems prie žemosios įtampos tinklo. Ketvirtas ESO būdas
+          (pagal persiuntimo tarifą) neskaičiuojamas: pasirinkus vienos laiko zonos planą jis visada brangesnis už
+          1 variantą, o pasirinkus kelių laiko zonų planą rezultatas priklauso nuo to, kuriuo metu vartojate.
         </p>
       </div>
 
@@ -138,7 +148,8 @@
           <div class="flex flex-col">
             Balansas: {{energyBalance.toFixed(0)}} kWh
             <div v-if="energyBalance > 0" class="text-xs text-neutral-400">
-              Atpirkimo tarifas {{priceSurplusInput}}€/kWh
+              Perteklius vertinamas {{priceSurplusInput || 0}}€/kWh. Tikslią kompensaciją nustato tiekėjas, kainą
+              galite pakeisti nustatymuose.
             </div>
           </div>
 
@@ -166,7 +177,7 @@
               variantas: {{costOption2.toFixed(2)}}€
             </div>
             <div class="text-xs text-neutral-400">
-              Fiksuota suma už elektrinės galią {{priceForCapacityInput}}€kW/mėn, <b>saugomos</b> energijos grąžinimas
+              Fiksuota suma už elektrinės galią {{priceForCapacityInput}}€/kW/mėn, <b>saugomos</b> energijos grąžinimas
               nemokamas.
             </div>
           </div>
@@ -181,6 +192,9 @@
             </div>
           </div>
           <hr class="my-1" />
+          <div class="text-xs text-neutral-400">
+            Į visus variantus įskaičiuotas VIAP: {{priceViapInput}}€/kWh nuo viso į tinklą atiduoto kiekio.
+          </div>
           <div class="pt-2 font-medium">{{bestOptionText}}</div>
         </div>
       </div>
@@ -194,7 +208,7 @@
 
         <br />
         Neigiama kainos reikšmė reiškia, kad vartotojas <strong>teoriškai</strong> gavo kompensaciją už elektros energijos
-        perteklių (galimai max 500kWh per du metus), o teigiama reikšmė reiškia, kad vartotojas sumokėjo už elektros energiją. 
+        perteklių, o teigiama reikšmė reiškia, kad vartotojas sumokėjo už elektros energiją. 
       </div>
     </div>
 

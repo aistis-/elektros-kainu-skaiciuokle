@@ -17,6 +17,7 @@ import {
   priceRetrievalConst,
   priceStandardConst,
   priceSurplusConst,
+  priceViapConst,
   surplusMaxConst,
 } from "../constants.js";
 
@@ -36,6 +37,7 @@ createApp({
     const monthsInYearInput = ref(12);
     const priceSurplusInput = ref(priceSurplusConst);
     const surplusMaxInput = ref(surplusMaxConst);
+    const priceViapInput = ref(priceViapConst);
 
     const priceStandard = computed(() => priceStandardInput.value || 0);
     const priceRetrieval = computed(() => priceRetrievalInput.value || 0);
@@ -45,7 +47,13 @@ createApp({
     );
     const monthsInYear = computed(() => monthsInYearInput.value || 0);
     const priceSurplus = computed(() => priceSurplusInput.value || 0);
-    const surplusMax = computed(() => surplusMaxInput.value || 0);
+    // Tuščias laukas reiškia, kad perteklius neribojamas
+    const surplusMax = computed(() =>
+      surplusMaxInput.value === ""
+        ? Number.POSITIVE_INFINITY
+        : surplusMaxInput.value
+    );
+    const priceViap = computed(() => priceViapInput.value || 0);
 
     // Input values with default values
     const energyStoredInput = ref(5000);
@@ -90,6 +98,7 @@ createApp({
           priceStandard: priceStandard.value,
           priceSurplus: priceSurplus.value,
           surplusMax: surplusMax.value,
+          priceViap: priceViap.value,
           priceRetrieval: priceRetrieval.value,
         }).result
     );
@@ -101,6 +110,7 @@ createApp({
           priceStandard: priceStandard.value,
           priceSurplus: priceSurplus.value,
           surplusMax: surplusMax.value,
+          priceViap: priceViap.value,
           solarCapacity: solarCapacity.value,
           priceForCapacity: priceForCapacity.value,
           monthsInYear: monthsInYear.value,
@@ -114,6 +124,7 @@ createApp({
           priceStandard: priceStandard.value,
           priceSurplus: priceSurplus.value,
           surplusMax: surplusMax.value,
+          priceViap: priceViap.value,
           percentageFromStored: percentageFromStored.value,
         }).result
     );
@@ -160,6 +171,7 @@ createApp({
         percentageFromStored: percentageFromStored.value,
         monthsInYear: monthsInYear.value,
         surplusMax: surplusMax.value,
+        priceViap: priceViap.value,
         energyConsumedGridMax,
       })
     );
@@ -175,6 +187,7 @@ createApp({
       priceStandardInput,
       priceSurplusInput,
       surplusMaxInput,
+      priceViapInput,
       priceRetrievalInput,
       priceForCapacityInput,
       percentageFromStoredInput,

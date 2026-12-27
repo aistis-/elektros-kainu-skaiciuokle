@@ -5,6 +5,7 @@ export function calculateOption3Cost({
   priceSurplus,
   surplusMax,
   percentageFromStored,
+  priceViap = 0,
 }) {
   const energyAfterDeductionkWh =
     energyStored * (1 - percentageFromStored / 100);
@@ -18,7 +19,10 @@ export function calculateOption3Cost({
   const energySurplusPrice = energySurpluskWh * priceSurplus;
   const energyStandardPrice = energyStandardkWh * priceStandard;
 
-  const result = energyStandardPrice + energySurplusPrice;
+  // VIAP skaičiuojamas nuo viso patiekto kiekio, ne tik nuo likusio po tinklų dalies
+  const viapPrice = energyStored * priceViap;
+
+  const result = energyStandardPrice + energySurplusPrice + viapPrice;
 
   return {
     result,

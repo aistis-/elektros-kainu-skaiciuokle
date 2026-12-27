@@ -123,6 +123,7 @@ export function updateChart({
   monthsInYear,
   energyConsumedGridMax,
   surplusMax,
+  priceViap,
 }) {
   const consumedRange = [];
   const costOptions1 = [];
@@ -141,6 +142,7 @@ export function updateChart({
         priceStandard,
         priceSurplus,
         surplusMax,
+        priceViap,
         priceRetrieval,
       }).result
     );
@@ -151,6 +153,7 @@ export function updateChart({
         priceStandard,
         priceSurplus,
         surplusMax,
+        priceViap,
         solarCapacity,
         priceForCapacity,
         monthsInYear,
@@ -163,6 +166,7 @@ export function updateChart({
         priceStandard,
         priceSurplus,
         surplusMax,
+        priceViap,
         percentageFromStored,
       }).result
     );

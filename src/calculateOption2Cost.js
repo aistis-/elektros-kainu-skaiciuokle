@@ -7,6 +7,7 @@ export function calculateOption2Cost({
   solarCapacity,
   priceForCapacity,
   monthsInYear,
+  priceViap = 0,
 }) {
   const energyAfterConsumptionkWh = energyConsumedGrid - energyStored;
   const energyStandardkWh = Math.max(energyAfterConsumptionkWh, 0);
@@ -15,13 +16,15 @@ export function calculateOption2Cost({
     0
   );
 
+  const viapPrice = energyStored * priceViap;
+
   if (solarCapacity > 0) {
     const solarCapacityPrice = solarCapacity * priceForCapacity * monthsInYear;
     const energyStandardPrice = energyStandardkWh * priceStandard;
     const energySurplusPrice = energySurpluskWh * priceSurplus;
 
     const result =
-      solarCapacityPrice + energyStandardPrice + energySurplusPrice;
+      solarCapacityPrice + energyStandardPrice + energySurplusPrice + viapPrice;
 
     return {
       result,
@@ -35,7 +38,7 @@ export function calculateOption2Cost({
     };
   }
 
-  const result = energyStandardkWh * priceStandard;
+  const result = energyStandardkWh * priceStandard + viapPrice;
 
   return {
     result,

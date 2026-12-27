@@ -5,6 +5,7 @@ export function calculateOption1Cost({
   priceSurplus,
   surplusMax,
   priceRetrieval,
+  priceViap = 0,
 }) {
   const energyReducedkWh = Math.min(energyStored, energyConsumedGrid);
   const energyAfterConsumptionkWh = energyConsumedGrid - energyStored;
@@ -18,7 +19,10 @@ export function calculateOption1Cost({
   const energyStandardPrice = energyStandardkWh * priceStandard;
   const energySurplusPrice = energySurpluskWh * priceSurplus;
 
-  const result = energyReducedPrice + energyStandardPrice + energySurplusPrice;
+  const viapPrice = energyStored * priceViap;
+
+  const result =
+    energyReducedPrice + energyStandardPrice + energySurplusPrice + viapPrice;
 
   return {
     result,
