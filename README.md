@@ -14,6 +14,7 @@ Tarifai atnaujinti **2027 metams**.
 2. Įveskite metinius duomenis: tiesiogiai iš saulės suvartotą, į tinklą atiduotą ir iš tinklo suvartotą energiją (kWh) bei leistiną generuoti galią (kW).
 3. Palyginkite variantų kainas. Pigiausias variantas nurodytas po rezultatais.
 4. Jei jūsų tiekėjo kaina kitokia, pakeiskite ją nustatymuose (krumpliaračio piktograma).
+5. Norėdami išsaugoti skaičiavimą ar juo pasidalinti, nukopijuokite puslapio adresą. Jame įrašomos visos pakeistos reikšmės, pvz., `?energyStored=6650&energyConsumedGrid=2150`. Nepakeisti tarifai neįrašomi, todėl atnaujinus skaičiuoklę senos nuorodos naudos naujus tarifus.
 
 ## 2027 metų tarifai
 

@@ -21,6 +21,8 @@ import {
   surplusMaxConst,
 } from "../constants.js";
 
+import { buildUrlSearch, parseUrlState } from "./urlState.js";
+
 createApp({
   setup() {
     const showSettings = ref(false);
@@ -30,14 +32,34 @@ createApp({
     const energyConsumedGridMax = 10000;
     const solarCapacityMax = 60;
 
-    const priceStandardInput = ref(priceStandardConst);
-    const priceRetrievalInput = ref(priceRetrievalConst);
-    const priceForCapacityInput = ref(priceForCapacityConst);
-    const percentageFromStoredInput = ref(percentageFromStoredConst);
+    // Numatytosios reikšmės, kurios koduojamos URL adrese
+    const urlStateDefaults = {
+      energyConsumedSolar: 5000,
+      energyStored: 5000,
+      energyConsumedGrid: 5000,
+      solarCapacity: 10,
+      priceStandard: priceStandardConst,
+      priceRetrieval: priceRetrievalConst,
+      priceForCapacity: priceForCapacityConst,
+      percentageFromStored: percentageFromStoredConst,
+      priceViap: priceViapConst,
+      priceSurplus: priceSurplusConst,
+      surplusMax: surplusMaxConst,
+    };
+
+    const urlState = parseUrlState({
+      search: window.location.search,
+      defaults: urlStateDefaults,
+    });
+
+    const priceStandardInput = ref(urlState.priceStandard);
+    const priceRetrievalInput = ref(urlState.priceRetrieval);
+    const priceForCapacityInput = ref(urlState.priceForCapacity);
+    const percentageFromStoredInput = ref(urlState.percentageFromStored);
     const monthsInYearInput = ref(12);
-    const priceSurplusInput = ref(priceSurplusConst);
-    const surplusMaxInput = ref(surplusMaxConst);
-    const priceViapInput = ref(priceViapConst);
+    const priceSurplusInput = ref(urlState.priceSurplus);
+    const surplusMaxInput = ref(urlState.surplusMax);
+    const priceViapInput = ref(urlState.priceViap);
 
     const priceStandard = computed(() => priceStandardInput.value || 0);
     const priceRetrieval = computed(() => priceRetrievalInput.value || 0);
@@ -55,11 +77,11 @@ createApp({
     );
     const priceViap = computed(() => priceViapInput.value || 0);
 
-    // Input values with default values
-    const energyStoredInput = ref(5000);
-    const energyConsumedSolarInput = ref(5000);
-    const energyConsumedGridInput = ref(5000);
-    const solarCapacityInput = ref(10);
+    // Input values from url or default values
+    const energyStoredInput = ref(urlState.energyStored);
+    const energyConsumedSolarInput = ref(urlState.energyConsumedSolar);
+    const energyConsumedGridInput = ref(urlState.energyConsumedGrid);
+    const solarCapacityInput = ref(urlState.solarCapacity);
 
     const energyStored = computed(() => energyStoredInput.value || 0);
     const energyConsumedSolar = computed(
@@ -175,6 +197,38 @@ createApp({
         energyConsumedGridMax,
       })
     );
+
+    let urlUpdateTimer;
+
+    watchEffect(() => {
+      const search = buildUrlSearch({
+        state: {
+          energyConsumedSolar: energyConsumedSolar.value,
+          energyStored: energyStored.value,
+          energyConsumedGrid: energyConsumedGrid.value,
+          solarCapacity: solarCapacity.value,
+          priceStandard: priceStandard.value,
+          priceRetrieval: priceRetrieval.value,
+          priceForCapacity: priceForCapacity.value,
+          percentageFromStored: percentageFromStored.value,
+          priceViap: priceViap.value,
+          priceSurplus: priceSurplus.value,
+          // Lauko reikšmė, nes tuščias laukas (be ribos) skaičiavimuose yra Infinity
+          surplusMax: surplusMaxInput.value,
+        },
+        defaults: urlStateDefaults,
+      });
+
+      // Safari leidžia apie 100 adreso pakeitimų per 30 s, todėl palaukiame pauzės
+      clearTimeout(urlUpdateTimer);
+      urlUpdateTimer = setTimeout(() => {
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${search}`
+        );
+      }, 200);
+    });
 
     return {
       showSettings,
